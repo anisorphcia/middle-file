@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    /* 步骤 3: TSX -> JS (一步到位) */
+    "jsx": "react",  // 直接将 JSX 转换为 React.createElement 调用
+    "outDir": "./dist-step3"
+  }
+}

@@ -1,0 +1,41 @@
+$brand: #0b6bcb;
+$bg: #f6f9fc;
+
+:root {
+  --surface: #ffffff;
+  --text: #1b2a41;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Avenir Next", "PingFang SC", "Noto Sans SC", sans-serif;
+  background: linear-gradient(180deg, $bg 0%, #eef4ff 100%);
+  color: var(--text);
+}
+
+.app-container {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid #dbe7ff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(11, 107, 203, 0.08);
+  padding: 24px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: $brand;
+  color: #fff;
+  cursor: pointer;
+}
+
+.lazy-card {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed #87aef5;
+  background: #f2f7ff;
+}

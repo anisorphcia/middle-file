@@ -1,0 +1,43 @@
+{
+  "name": "tsx-transform-demo",
+  "version": "1.0.0",
+  "description": "演示 TSX 转换为 JS 的各个环节",
+  "scripts": {
+    "step1:tsx-to-jsx": "tsc --jsx preserve",
+    "step2:jsx-to-js": "babel dist-step1 --out-dir dist-step2 --extensions '.jsx'",
+    "step3:direct-compile": "tsc --project tsconfig.step3.json",
+    "step3:new-jsx": "tsc --project tsconfig.new-jsx.json",
+    "step4:es6-to-es5": "tsc src/ES6Features.tsx --jsx react --outDir dist-es6 --target ES2020 --moduleResolution node --esModuleInterop --allowSyntheticDefaultImports --skipLibCheck && babel dist-es6 --out-dir dist-es5 --config-file ./.babelrc.es5",
+    "demo:es6": "echo '=== ES6+ 源码 ===' && head -30 src/ES6Features.tsx && echo '\n=== 转换后 ES5 ===' && head -50 dist-es5/ES6Features.js",
+    "compare": "echo '=== 旧方式 (React.createElement) ===' && head -20 dist-step3/App.js && echo '\n=== 新方式 (jsx函数) ===' && head -20 dist-step3-new-jsx/App.js",
+    "build:webpack": "webpack --mode production",
+    "build:webpack:dev": "webpack --mode development",
+    "build:all": "npm run step1:tsx-to-jsx && npm run step2:jsx-to-js && npm run step3:direct-compile && npm run build:webpack",
+    "clean": "rm -rf dist-step1 dist-step2 dist-step3 dist-step3-new-jsx dist-es6 dist-es5 dist-webpack"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.23.0",
+    "@babel/core": "^7.23.0",
+    "@babel/plugin-proposal-class-properties": "^7.18.6",
+    "@babel/plugin-proposal-nullish-coalescing-operator": "^7.18.6",
+    "@babel/plugin-proposal-optional-chaining": "^7.21.0",
+    "@babel/preset-env": "^7.23.0",
+    "@babel/preset-react": "^7.23.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "babel-loader": "^9.1.3",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.3",
+    "mini-css-extract-plugin": "^2.9.2",
+    "core-js": "^3.33.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sass": "^1.83.4",
+    "sass-loader": "^16.0.4",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.0",
+    "typescript": "^5.2.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

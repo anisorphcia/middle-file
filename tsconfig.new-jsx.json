@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    /* 使用新的 JSX Transform (React 17+) */
+    "jsx": "react-jsx",  // 使用新的 jsx() 函数
+    "outDir": "./dist-step3-new-jsx"
+  }
+}
