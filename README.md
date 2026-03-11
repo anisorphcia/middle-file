@@ -1,12 +1,10 @@
+
 # TSX 到 JavaScript 的完整旅程
 
 对于很多开发人员来说，可能仅仅学习了框架的各种方法的使用，但是并没有关心代码的流转。
-
 比如说React中的TSX/JSX文件是怎么转变成浏览器认识的JS文件的，VUE里面的vue文件是如何转变的。
-
 在这里，介绍下TSX文件的流转。至于vue文件，这个后续再谈论。
-
-如果你只记一句话：`TSX` 不是浏览器能直接执行的语法，必须经过编译和构建。
+只记一句话：`TSX` 不是浏览器能直接执行的语法，必须经过编译和构建。
 
 ## 先从一个直觉问题开始
 
@@ -31,7 +29,7 @@ const Button = ({ label }) => _jsx('button', { children: label });
 
 核心结论：`TSX -> JS` 不是一步魔法，而是由 TypeScript、Babel、Bundler 共同完成的一条流水线。
 
-## 项目里有哪些演示入口
+## 项目内的主要文件
 
 ```text
 src/App.tsx           TSX + React 常见写法
@@ -122,9 +120,7 @@ npm run step3:new-jsx
 cat dist-new-jsx/App.js
 ```
 
-对比结论：
-
-1. 不是 React 17 后就“必须抛弃” `React.createElement`
+1. 在 React 17 后出现了 `jsx`这个方法，但是 `React.createElement` 也得到了保留
 2. 两种输出都可以，取决于你的编译配置
 3. `react-jsx` 通常更现代，也不用在每个文件手动 `import React`
 
@@ -191,7 +187,7 @@ cat dist-es5/ES6Features.js
 - **现代项目**：用 `dist-es6` 即可（size 小、加载快）
 - **需要兼容老环境**：用 `dist-es5`（多了 polyfill 和 helper，但兼容性好）
 
-## 打包阶段：Webpack 做的是“组装”，不是语法发明
+## 打包阶段：Webpack
 
 命令：
 
@@ -207,11 +203,11 @@ ls -la dist-webpack/
 
 Webpack 负责把模块组织成浏览器可加载的 bundle，并串联 loader。语法转换能力来自 `ts-loader` / `babel-loader` 和它们的配置。
 
-## 一张图看懂职责分工
+## 流转过程
 
 ```text
 TSX 源码
-  -> TypeScript: 去类型、按 jsx 配置转换 JSX
+  -> TypeScript: 去类型，转换成 JSX
   -> Babel: 按目标环境降级 ES6+ 语法（可选）
   -> Webpack: 打包模块、输出 bundle
 ```
